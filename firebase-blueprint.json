@@ -1,0 +1,100 @@
+{
+  "entities": {
+    "AppItem": {
+      "title": "AppItem",
+      "description": "A downloadable application for Windows or Android.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "description": "The name of the app." },
+        "description": { "type": "string", "description": "A brief description of the app." },
+        "imageUrl": { "type": "string", "description": "URL to the app's icon or screenshot." },
+        "downloadUrl": { "type": "string", "description": "URL to download the app." },
+        "category": { "type": "string", "description": "The category of the app (e.g., Productivity, Education)." },
+        "type": { "type": "string", "enum": ["windows", "android"], "description": "The platform the app is for." },
+        "rating": { "type": "number", "description": "The average star rating." },
+        "ratingsCount": { "type": "integer", "description": "The number of ratings received." },
+        "downloadCount": { "type": "integer", "description": "The number of downloads." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "When the app was added." }
+      },
+      "required": ["title", "description", "imageUrl", "downloadUrl", "category", "type"]
+    },
+    "VideoItem": {
+      "title": "VideoItem",
+      "description": "A tutorial or informational video.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "description": "The title of the video." },
+        "description": { "type": "string", "description": "A brief description of the video." },
+        "videoUrl": { "type": "string", "description": "URL to the video (e.g., YouTube)." },
+        "thumbnailUrl": { "type": "string", "description": "URL to the video's thumbnail image." },
+        "category": { "type": "string", "description": "The category of the video." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "When the video was added." }
+      },
+      "required": ["title", "description", "videoUrl", "thumbnailUrl", "category"]
+    },
+    "SuggestedApp": {
+      "title": "SuggestedApp",
+      "description": "An app suggested by a user.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "description": "The name of the suggested app." },
+        "description": { "type": "string", "description": "Why the app is being suggested." },
+        "category": { "type": "string", "description": "The suggested category." },
+        "userEmail": { "type": "string", "format": "email", "description": "The email of the user who suggested it." },
+        "status": { "type": "string", "enum": ["pending", "approved", "rejected"], "description": "The status of the suggestion." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "When the suggestion was made." }
+      },
+      "required": ["title", "description", "category", "userEmail"]
+    },
+    "BlogPost": {
+      "title": "BlogPost",
+      "description": "A blog article for the website.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "description": "The title of the post." },
+        "excerpt": { "type": "string", "description": "A short summary of the post." },
+        "content": { "type": "string", "description": "The full content of the post in Markdown." },
+        "author": { "type": "string", "description": "The author of the post." },
+        "date": { "type": "string", "description": "The display date of the post." },
+        "imageUrl": { "type": "string", "description": "URL to the post's cover image." },
+        "category": { "type": "string", "description": "The category of the post." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "When the post was created." }
+      },
+      "required": ["title", "excerpt", "content", "author", "date", "imageUrl", "category"]
+    },
+    "User": {
+      "title": "User",
+      "description": "A user of the application.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "description": "The unique ID of the user." },
+        "email": { "type": "string", "format": "email", "description": "The email of the user." },
+        "role": { "type": "string", "enum": ["admin", "user"], "description": "The role of the user." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "When the user account was created." }
+      },
+      "required": ["uid", "email", "role"]
+    }
+  },
+  "firestore": {
+    "/apps/{appId}": {
+      "schema": "AppItem",
+      "description": "Collection of apps for download."
+    },
+    "/videos/{videoId}": {
+      "schema": "VideoItem",
+      "description": "Collection of tutorial videos."
+    },
+    "/suggestions/{suggestionId}": {
+      "schema": "SuggestedApp",
+      "description": "Collection of user-suggested apps."
+    },
+    "/blogPosts/{postId}": {
+      "schema": "BlogPost",
+      "description": "Collection of blog articles."
+    },
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "Collection of user profiles and roles."
+    }
+  }
+}
